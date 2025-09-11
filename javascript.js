@@ -3,18 +3,19 @@
 
 
 function addition(a,b) { 
-    sum = a+b
+    Math.floor(sum = a+b)
 }
 function substraction(a,b) { 
 
-    sum = a-b
+    Math.floor(sum = a-b)
 
 }
 function multiplication(a,b) { 
-    sum = a*b
+    Math.floor(sum = a*b)
 }
 function division(a,b){ 
-    sum = a/b
+
+    Math.floor(sum = a/b)
 }
 
 
@@ -23,6 +24,17 @@ let num2 = ""
 let operator = false 
 let display = document.querySelector(".textDisplay")
 let opDisplay  = document.querySelector(".OpDisplay")
+let dot = document.querySelector(".dot").addEventListener("click" , () =>{ 
+    if (sum && num2 == false) { 
+        sum += "."
+        display.textContent = sum
+
+    }
+    else if (sum && num2){ 
+        num2 += "."
+        display.textContent = num2
+    }
+})
 
 
 
@@ -40,12 +52,16 @@ document.querySelectorAll(".num").forEach(element => {
             display.textContent = sum
 
 
+
            
         }
         else if (operator){ 
 
             num2 += e.target.value
             display.textContent = num2
+
+
+
 
 
         }
@@ -58,8 +74,8 @@ document.querySelectorAll(".num").forEach(element => {
 
 
 document.querySelector(".calculate").addEventListener("click" , (e)=>{ 
-    sum = parseInt(sum)
-    num2 = parseInt(num2)
+    sum = parseFloat(sum)
+    num2 = parseFloat(num2)
 
     calculate(sum,operator,num2)
     display.textContent = `${sum}`
