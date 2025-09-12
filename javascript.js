@@ -3,19 +3,19 @@
 
 
 function addition(a,b) { 
-    Math.floor(sum = a+b)
+    sum = a+b
 }
 function substraction(a,b) { 
 
-    Math.floor(sum = a-b)
+    sum = a-b
 
 }
 function multiplication(a,b) { 
-    Math.floor(sum = a*b)
+    sum = a*b
 }
 function division(a,b){ 
 
-    Math.floor(sum = a/b)
+    sum = a/b
 }
 
 
@@ -80,6 +80,8 @@ document.querySelector(".calculate").addEventListener("click" , (e)=>{
     calculate(sum,operator,num2)
     display.textContent = `${sum}`
     num2 = ""
+    operator = false
+
     
 
     
